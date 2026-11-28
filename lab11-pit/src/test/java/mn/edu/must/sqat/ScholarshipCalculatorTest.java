@@ -78,6 +78,8 @@ class ScholarshipCalculatorTest {
                 () -> calc.scholarship(4.1, 10, false));
         assertThrows(IllegalArgumentException.class,
                 () -> calc.scholarship(3.0, -1, false));
+        assertThrows(IllegalArgumentException.class,
+                () -> calc.scholarship(-0.1, 10, false));
     }
 
     // B2 хэсэг
@@ -121,8 +123,14 @@ class ScholarshipCalculatorTest {
         // 50%-ийн тэтгэлгийн босго
         assertEquals(50, calc.scholarship(3.0, 0, false));
         assertEquals(0, calc.scholarship(2.99, 0, false));
+
+        // GPA 3.4-өөс бага боловч кредит 12 буюу түүнээс их
+        assertEquals(50, calc.scholarship(3.3, 12, false));
+
+        // GPA 3.4 буюу түүнээс их боловч кредит 12-оос бага
+        assertEquals(50, calc.scholarship(3.5, 11, false));
     }
-    
+
     @Test
     void scholarship_acceptsValidInputLimits() {
         assertEquals(0, calc.scholarship(0.0, 0, false));
