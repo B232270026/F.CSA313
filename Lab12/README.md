@@ -36,25 +36,31 @@ OS name: "linux", version: "6.12.117+deb13-amd64", arch: "amd64", family: "unix"
 
 Бохь зарагч машины жишээн дээр төлөвүүд болон үйл явдлуудын шилжилтийг тодорхойлж, шилжилт бүрийг JUnit тестээр шалгана. Үүний дараа Java хэлээр mini model checker хэрэгжүүлж, бүх боломжит богино үйл явдлын дараалалд системийн инвариантуудыг шалгана.
 
+
+## A2. Mermaid State Diagram
+
+```mermaid
 stateDiagram-v2
-    [*] --> IDLE : new Machine(n), n > 0,
-    [*] --> SOLD_OUT : new Machine(0)
+    [*] --> IDLE : new Machine(n), n > 0
+    [*] --> SOLD_OUT : new Machine(n), n == 0
 
-    IDLE --> READY : insertCoin / зоос хүлээн авна
-    IDLE --> IDLE : ejectCoin / үл тоомсорлоно
-    IDLE --> IDLE : turnCrank / үл тоомсорлоно
-    IDLE --> IDLE : refill(n), n > 0 / нэмэгдүүлнэ
+    IDLE --> READY : insertCoin / hasCoin=true
+    IDLE --> IDLE : ejectCoin / false
+    IDLE --> IDLE : turnCrank / false
+    IDLE --> IDLE : refill(n), n > 0 / gumballs += n
 
-    READY --> READY : insertCoin / илүү зоос буцаана
-    READY --> IDLE : ejectCoin / зоос буцаана
-    READY --> IDLE : turnCrank [gumballs > 1] / бохь гаргана
-    READY --> SOLD_OUT : turnCrank [gumballs == 1] / сүүлийн бохь гаргана
-    READY --> READY : refill(n), n > 0 / нэмэгдүүлнэ
+    READY --> READY : insertCoin / false
+    READY --> IDLE : ejectCoin / hasCoin=false
+    READY --> IDLE : turnCrank [gumballs > 1] / dispense
+    READY --> SOLD_OUT : turnCrank [gumballs == 1] / dispense
+    READY --> READY : refill(n), n > 0 / gumballs += n
 
-    SOLD_OUT --> SOLD_OUT : insertCoin / зоос буцаана
-    SOLD_OUT --> SOLD_OUT : ejectCoin / үл тоомсорлоно
-    SOLD_OUT --> SOLD_OUT : turnCrank / үл тоомсорлоно
-    SOLD_OUT --> IDLE : refill(n), n > 0 / дахин дүүргэнэ
+    SOLD_OUT --> SOLD_OUT : insertCoin / false
+    SOLD_OUT --> SOLD_OUT : ejectCoin / false
+    SOLD_OUT --> SOLD_OUT : turnCrank / false
+    SOLD_OUT --> IDLE : refill(n), n > 0 / gumballs += n
+```
+
 
 ## 3. Системийн тодорхойлолт
 
