@@ -118,19 +118,19 @@ FSM загварт тодорхойлсон 13 шилжилт болон эхл�
 
 | № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
 |---|---|---|---|---|---|
-| T01 | IDLE | insertCoin | - | READY | `insertCoinFromIdle` |
-| T02 | IDLE | ejectCoin | - | IDLE | `ejectCoinFromIdle` |
-| T03 | IDLE | turnCrank | - | IDLE | `turnCrankFromIdle` |
-| T04 | IDLE | refill(n) | n > 0 | IDLE | `refillFromIdle` |
-| T05 | READY | insertCoin | - | READY | `insertCoinFromReady` |
-| T06 | READY | ejectCoin | - | IDLE | `ejectCoinFromReady` |
-| T07 | READY | turnCrank | gumballs > 1 | IDLE | `turnCrankWithMultipleGumballs` |
-| T08 | READY | turnCrank | gumballs == 1 | SOLD_OUT | `turnCrankWithLastGumball` |
-| T09 | READY | refill(n) | n > 0 | READY | `refillFromReady` |
-| T10 | SOLD_OUT | insertCoin | - | SOLD_OUT | `insertCoinFromSoldOut` |
-| T11 | SOLD_OUT | ejectCoin | - | SOLD_OUT | `ejectCoinFromSoldOut` |
-| T12 | SOLD_OUT | turnCrank | - | SOLD_OUT | `turnCrankFromSoldOut` |
-| T13 | SOLD_OUT | refill(n) | n > 0 | IDLE | `refillFromSoldOut` |
+| T01 | IDLE | insertCoin | – | READY | `idleInsertCoinTransitionsToReady` |
+| T02 | IDLE | ejectCoin | – | IDLE | `idleEjectCoinStaysIdle` |
+| T03 | IDLE | turnCrank | – | IDLE | `idleTurnCrankStaysIdle` |
+| T04 | IDLE | refill(n) | n > 0 | IDLE | `idleRefillPositiveStaysIdle` |
+| T05 | READY | insertCoin | – | READY | `readyInsertCoinStaysReadyAndRejectsExtraCoin` |
+| T06 | READY | ejectCoin | – | IDLE | `readyEjectCoinTransitionsToIdle` |
+| T07 | READY | turnCrank | gumballs > 1 | IDLE | `readyTurnCrankWithMoreThanOneGumballTransitionsToIdle` |
+| T08 | READY | turnCrank | gumballs == 1 | SOLD_OUT | `readyTurnCrankWithLastGumballTransitionsToSoldOut` |
+| T09 | READY | refill(n) | n > 0 | READY | `readyRefillPositiveStaysReady` |
+| T10 | SOLD_OUT | insertCoin | – | SOLD_OUT | `soldOutInsertCoinStaysSoldOutAndRejectsCoin` |
+| T11 | SOLD_OUT | ejectCoin | – | SOLD_OUT | `soldOutEjectCoinStaysSoldOut` |
+| T12 | SOLD_OUT | turnCrank | – | SOLD_OUT | `soldOutTurnCrankStaysSoldOut` |
+| T13 | SOLD_OUT | refill(n) | n > 0 | IDLE | `soldOutRefillPositiveTransitionsToIdle` |
 
 ### Эхлэлийн нөхцөл
 
@@ -357,6 +357,10 @@ mvn clean test 2>&1 | tee results/mvn-test-final.txt
 ### D.5. Дүгнэлт
 
 Bounded model checker нь сонгосон гурван эхний бохины тоо, дөрвөн event болон 5 хүртэлх гүнтэй нийт 4095 дарааллыг шалгаж, инвариантын зөрчил илрүүлээгүй. Гэхдээ энэ нь систем бүрэн алдаагүй гэсэн баталгаа биш бөгөөд зөвхөн шалгасан оролт, event болон гүний хүрээнд зөрчилгүй байгааг харуулна. Үүнээс урт дараалал, өөр эхний утга болон шалгагчид оруулаагүй нөхцөлд алдаа байх боломжтой. Иймээс bounded model checking нь тодорхой хязгаарт системийн төлөвүүдийг системтэй шалгах арга боловч бүрэн формал баталгаажуулалтыг орлохгүй.
+
+## Ерөнхий дүгнэлт
+
+Энэхүү лабораторийн ажлаар Gumball Machine системийн төлөвүүд болон тэдгээрийн хоорондын шилжилтийг FSM загвараар тодорхойлж, загварт үндэслэн JUnit тестүүд боловсруулсан. Загвараас тест үүсгэх арга нь урьдчилан тодорхойлсон төлөв, үйл явдал, шилжилт бүрийг тусгай тестээр шалгаж, системийн үйл ажиллагаа загвартай нийцэж байгаа эсэхийг баталгаажуулдаг. Харин инвариант шалгалт нь тодорхой нэг шилжилтээр хязгаарлагдахгүй бөгөөд үйл явдлын дарааллын турш системийн төлөвүүд тогтоосон нөхцөлүүдийг хангаж байгаа эсэхийг шалгадаг. Энэ лабораторид `gumballs >= 0`, `SOLD_OUT` төлөв болон бохины үлдэгдлийн хамаарал, `hasCoin` болон `READY` төлөвийн хамаарал гэсэн гурван инвариантыг тодорхойлсон. JUnit тестээр сүүлийн бохь гарах үед `hasCoin` утга `true` хэвээр үлдэж байгааг илрүүлсэн бол bounded model checker нь `[insertCoin -> turnCrank]` гэсэн хамгийн богино сөрөг жишээг олж, уг алдааг илүү өргөн хүрээнд баталгаажуулсан. TLA+ нь системийн төлөв, үйл явдлын шилжилт болон инвариантуудыг математик хэлбэрээр тодорхойлж, TLC model checker ашиглан боломжит төлөвүүд болон шилжилтүүдийг шалгах боломж олгодог. Хэрэв энэ системийг TLA+ ашиглан загварчилсан бол бохины үлдэгдэл сөрөг болохгүй байх, `SOLD_OUT` төлөвт зоос үлдэхгүй байх зэрэг нөхцөлийг инвариант болгон тодорхойлж, тэдгээрийн зөрчлийг автоматаар илрүүлэх боломжтой. Гэхдээ TLA+ болон TLC нь энэ лабораторид Java хэлээр хэрэгжүүлсэн mini bounded model checker-тэй адил хэрэгсэл биш бөгөөд TLA+ нь тусгай формал загварчлалын хэл, TLC нь түүний загварыг шалгах хэрэгсэл юм. Алдааг зассаны дараа 4095 боломжит үйл явдлын дарааллыг дахин шалгахад инвариантын зөрчил илрээгүй бөгөөд бүх 17 JUnit тест амжилттай ажилласан. Энэ ажлаас загварт суурилсан тест болон инвариант шалгалтыг хослуулснаар системийн тодорхой үйлдлүүд төдийгүй төлөвүүдийн дараалал дахь алдааг илүү үр дүнтэй илрүүлэх боломжтойг ойлгосон.
 
 ## AI ашиглалтын тэмдэглэл
 
