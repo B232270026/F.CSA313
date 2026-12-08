@@ -31,13 +31,7 @@ Default locale: en_US, platform encoding: UTF-8
 OS name: "linux", version: "6.12.117+deb13-amd64", arch: "amd64", family: "unix"
 ```
 
-## 2. Лабораторийн ажлын if (gumballs > 0) {
-    hasCoin = false;
-    state = State.IDLE;
-} else {
-    hasCoin = false;
-    state = State.SOLD_OUT;
-}зорилго
+## 2. Лабораторийн ажлын зорилго
 Энэхүү лабораторийн ажлаар төлөвийн машин (Finite State Machine – FSM)-ийг загварчлах, загвараас тест үүсгэх болон хязгаарлагдмал гүнтэй бүрэн хайлт (Bounded Model Checking) ашиглан системийн инвариантуудыг шалгах зорилготой.
 
 Бохь зарагч машины жишээн дээр төлөвүүд болон үйл явдлуудын шилжилтийг тодорхойлж, шилжилт бүрийг JUnit тестээр шалгана. Үүний дараа Java хэлээр mini model checker хэрэгжүүлж, бүх боломжит богино үйл явдлын дараалалд системийн инвариантуудыг шалгана.
