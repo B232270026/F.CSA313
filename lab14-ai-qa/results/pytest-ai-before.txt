@@ -1,0 +1,218 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.3.5, pluggy-1.5.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/benhjin/Documents/F.CSA313/F.CSA313/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 28 items
+
+tests_ai/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[user@example.com] PASSED [  3%]
+tests_ai/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[john@domain.org] PASSED [  7%]
+tests_ai/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[a@b.co] PASSED [ 10%]
+tests_ai/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[student@university.edu] PASSED [ 14%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_short_local_part_returns_true PASSED [ 17%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_short_domain_returns_true PASSED [ 21%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_without_at_symbol_returns_false PASSED [ 25%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_two_at_symbols_returns_false FAILED [ 28%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_multiple_at_symbols_returns_false FAILED [ 32%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_empty_local_part_returns_false FAILED [ 35%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_without_dot_after_at_returns_false FAILED [ 39%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_test_com_domain_returns_false PASSED [ 42%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_minimum_or_empty_input_returns_false[] PASSED [ 46%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_minimum_or_empty_input_returns_false[@] FAILED [ 50%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_minimum_or_empty_input_returns_false[a@] FAILED [ 53%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_minimum_or_empty_input_returns_false[@b.c] FAILED [ 57%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_digit_and_letter_returns_strong PASSED [ 60%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_uppercase_letter_and_digit_returns_strong PASSED [ 64%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_only_letters_returns_medium PASSED [ 67%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_only_digits_returns_medium PASSED [ 71%]
+tests_ai/test_validators.py::TestPasswordStrength::test_short_password_returns_weak PASSED [ 75%]
+tests_ai/test_validators.py::TestPasswordStrength::test_short_password_with_both_digit_and_letter_returns_weak PASSED [ 78%]
+tests_ai/test_validators.py::TestPasswordStrength::test_empty_password_returns_weak PASSED [ 82%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_seven_characters_returns_weak PASSED [ 85%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_exactly_eight_letters_returns_medium PASSED [ 89%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_exactly_eight_digits_returns_medium PASSED [ 92%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_exactly_eight_characters_and_letter_digit_returns_strong PASSED [ 96%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_nine_characters_and_letter_digit_returns_strong PASSED [100%]
+
+=================================== FAILURES ===================================
+________ TestIsValidEmail.test_email_with_two_at_symbols_returns_false _________
+
+self = <tests_ai.test_validators.TestIsValidEmail object at 0x7f6a15028650>
+
+    def test_email_with_two_at_symbols_returns_false(self):
+        """
+        Goal:
+            Verify that exactly one '@' is required.
+    
+        Input:
+            user@@example.com
+    
+        Expected:
+            False
+        """
+>       assert is_valid_email("user@@example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@@example.com')
+
+tests_ai/test_validators.py:119: AssertionError
+______ TestIsValidEmail.test_email_with_multiple_at_symbols_returns_false ______
+
+self = <tests_ai.test_validators.TestIsValidEmail object at 0x7f6a15028950>
+
+    def test_email_with_multiple_at_symbols_returns_false(self):
+        """
+        Goal:
+            Verify that emails containing more than one '@'
+            are rejected.
+    
+        Input:
+            a@b@c.com
+    
+        Expected:
+            False
+        """
+>       assert is_valid_email("a@b@c.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c.com')
+
+tests_ai/test_validators.py:133: AssertionError
+_______ TestIsValidEmail.test_email_with_empty_local_part_returns_false ________
+
+self = <tests_ai.test_validators.TestIsValidEmail object at 0x7f6a14f7b6b0>
+
+    def test_email_with_empty_local_part_returns_false(self):
+        """
+        Goal:
+            Verify that the part before '@' cannot be empty.
+    
+        Input:
+            @example.com
+    
+        Expected:
+            False
+        """
+>       assert is_valid_email("@example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai/test_validators.py:146: AssertionError
+________ TestIsValidEmail.test_email_without_dot_after_at_returns_false ________
+
+self = <tests_ai.test_validators.TestIsValidEmail object at 0x7f6a14f7b7a0>
+
+    def test_email_without_dot_after_at_returns_false(self):
+        """
+        Goal:
+            Verify that at least one '.' must exist
+            after '@'.
+    
+        Input:
+            user@example
+    
+        Expected:
+            False
+        """
+>       assert is_valid_email("user@example") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@example')
+
+tests_ai/test_validators.py:160: AssertionError
+_____ TestIsValidEmail.test_email_minimum_or_empty_input_returns_false[@] ______
+
+self = <tests_ai.test_validators.TestIsValidEmail object at 0x7f6a1504c460>
+email = '@'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "",
+            "@",
+            "a@",
+            "@b.c",
+        ],
+    )
+    def test_email_minimum_or_empty_input_returns_false(self, email):
+        """
+        Goal:
+            Test empty and minimum-length email inputs.
+    
+        Input:
+            Empty string and strings with missing required parts.
+    
+        Expected:
+            False
+        """
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@')
+
+tests_ai/test_validators.py:200: AssertionError
+_____ TestIsValidEmail.test_email_minimum_or_empty_input_returns_false[a@] _____
+
+self = <tests_ai.test_validators.TestIsValidEmail object at 0x7f6a15149790>
+email = 'a@'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "",
+            "@",
+            "a@",
+            "@b.c",
+        ],
+    )
+    def test_email_minimum_or_empty_input_returns_false(self, email):
+        """
+        Goal:
+            Test empty and minimum-length email inputs.
+    
+        Input:
+            Empty string and strings with missing required parts.
+    
+        Expected:
+            False
+        """
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@')
+
+tests_ai/test_validators.py:200: AssertionError
+____ TestIsValidEmail.test_email_minimum_or_empty_input_returns_false[@b.c] ____
+
+self = <tests_ai.test_validators.TestIsValidEmail object at 0x7f6a15149910>
+email = '@b.c'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "",
+            "@",
+            "a@",
+            "@b.c",
+        ],
+    )
+    def test_email_minimum_or_empty_input_returns_false(self, email):
+        """
+        Goal:
+            Test empty and minimum-length email inputs.
+    
+        Input:
+            Empty string and strings with missing required parts.
+    
+        Expected:
+            False
+        """
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.c')
+
+tests_ai/test_validators.py:200: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::TestIsValidEmail::test_email_with_two_at_symbols_returns_false
+FAILED tests_ai/test_validators.py::TestIsValidEmail::test_email_with_multiple_at_symbols_returns_false
+FAILED tests_ai/test_validators.py::TestIsValidEmail::test_email_with_empty_local_part_returns_false
+FAILED tests_ai/test_validators.py::TestIsValidEmail::test_email_without_dot_after_at_returns_false
+FAILED tests_ai/test_validators.py::TestIsValidEmail::test_email_minimum_or_empty_input_returns_false[@]
+FAILED tests_ai/test_validators.py::TestIsValidEmail::test_email_minimum_or_empty_input_returns_false[a@]
+FAILED tests_ai/test_validators.py::TestIsValidEmail::test_email_minimum_or_empty_input_returns_false[@b.c]
+========================= 7 failed, 21 passed in 0.03s =========================

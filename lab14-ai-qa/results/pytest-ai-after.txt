@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.3.5, pluggy-1.5.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/benhjin/Documents/F.CSA313/F.CSA313/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 28 items
+
+tests_ai/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[user@example.com] PASSED [  3%]
+tests_ai/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[john@domain.org] PASSED [  7%]
+tests_ai/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[a@b.co] PASSED [ 10%]
+tests_ai/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[student@university.edu] PASSED [ 14%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_short_local_part_returns_true PASSED [ 17%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_short_domain_returns_true PASSED [ 21%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_without_at_symbol_returns_false PASSED [ 25%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_two_at_symbols_returns_false PASSED [ 28%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_multiple_at_symbols_returns_false PASSED [ 32%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_empty_local_part_returns_false PASSED [ 35%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_without_dot_after_at_returns_false PASSED [ 39%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_with_test_com_domain_returns_false PASSED [ 42%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_minimum_or_empty_input_returns_false[] PASSED [ 46%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_minimum_or_empty_input_returns_false[@] PASSED [ 50%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_minimum_or_empty_input_returns_false[a@] PASSED [ 53%]
+tests_ai/test_validators.py::TestIsValidEmail::test_email_minimum_or_empty_input_returns_false[@b.c] PASSED [ 57%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_digit_and_letter_returns_strong PASSED [ 60%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_uppercase_letter_and_digit_returns_strong PASSED [ 64%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_only_letters_returns_medium PASSED [ 67%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_only_digits_returns_medium PASSED [ 71%]
+tests_ai/test_validators.py::TestPasswordStrength::test_short_password_returns_weak PASSED [ 75%]
+tests_ai/test_validators.py::TestPasswordStrength::test_short_password_with_both_digit_and_letter_returns_weak PASSED [ 78%]
+tests_ai/test_validators.py::TestPasswordStrength::test_empty_password_returns_weak PASSED [ 82%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_seven_characters_returns_weak PASSED [ 85%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_exactly_eight_letters_returns_medium PASSED [ 89%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_exactly_eight_digits_returns_medium PASSED [ 92%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_exactly_eight_characters_and_letter_digit_returns_strong PASSED [ 96%]
+tests_ai/test_validators.py::TestPasswordStrength::test_password_with_nine_characters_and_letter_digit_returns_strong PASSED [100%]
+
+============================== 28 passed in 0.02s ==============================

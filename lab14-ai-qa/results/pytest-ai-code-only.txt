@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.3.5, pluggy-1.5.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/benhjin/Documents/F.CSA313/F.CSA313/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 34 items
+
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[user@example.com] PASSED [  2%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[john.doe@gmail.com] PASSED [  5%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[student@university.edu] PASSED [  8%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[a@b.c] PASSED [ 11%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_valid_email_returns_true[user@mail.test.com] PASSED [ 14%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_with_single_character_local_part PASSED [ 17%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_with_single_character_domain_parts PASSED [ 20%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_without_at_symbol PASSED [ 23%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_with_two_at_symbols PASSED [ 26%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_with_multiple_at_symbols PASSED [ 29%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_with_empty_local_part PASSED [ 32%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_with_empty_domain PASSED [ 35%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_without_dot_in_domain PASSED [ 38%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_with_exact_test_com_domain PASSED [ 41%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_empty_or_minimum_input[] PASSED [ 44%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_empty_or_minimum_input[@] PASSED [ 47%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_empty_or_minimum_input[a@] PASSED [ 50%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_empty_or_minimum_input[@b.c] PASSED [ 52%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_with_exactly_one_at_symbol PASSED [ 55%]
+tests_ai_code_only/test_validators.py::TestIsValidEmail::test_email_with_exact_test_com_subdomain PASSED [ 58%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_strong_password_returns_strong PASSED [ 61%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_password_with_uppercase_letter_and_digit PASSED [ 64%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_password_with_only_letters_returns_medium PASSED [ 67%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_password_with_only_digits_returns_medium PASSED [ 70%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_short_password_returns_weak PASSED [ 73%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_short_password_with_letters_and_digits PASSED [ 76%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_long_password_without_digits PASSED [ 79%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_long_password_without_letters PASSED [ 82%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_empty_password_returns_weak PASSED [ 85%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_password_with_seven_characters_returns_weak PASSED [ 88%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_password_with_exactly_eight_letters PASSED [ 91%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_password_with_exactly_eight_digits PASSED [ 94%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_password_with_exactly_eight_chars_and_both_types PASSED [ 97%]
+tests_ai_code_only/test_validators.py::TestPasswordStrength::test_password_with_nine_chars_and_both_types PASSED [100%]
+
+============================== 34 passed in 0.02s ==============================
