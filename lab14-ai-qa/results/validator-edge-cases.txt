@@ -1,0 +1,5 @@
+a@.com: True
+a@b.: True
+a@TEST.COM: True
+a@sub.test.com: True
+!!!!!!!!: medium

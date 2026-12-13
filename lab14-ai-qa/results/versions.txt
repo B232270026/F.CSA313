@@ -1,0 +1,6 @@
+Python 3.13.5
+pytest 9.2.0
+v20.19.2
+9.2.0
+Version 1.62.1
+git version 2.47.3
