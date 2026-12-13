@@ -1,0 +1,16 @@
+
+Running 3 tests using 3 workers
+
+Demo: demo-v1.html
+Semantic locator: getByRole(button, Нэвтрэх)
+Login button clicked successfully
+  ✓  1 [chromium] › tests_pw/login.semantic.spec.ts:5:5 › семантик локатороор нэвтрэх товч дарах (257ms)
+  ✓  2 [chromium] › tests_pw/login.spec.ts:12:5 › id локатор — demo-v1.html (232ms)
+Original locator failed: #loginBtn
+Self-healing locator applied
+New locator: getByRole(button, Нэвтрэх)
+Confidence: 99% (estimated)
+Login button clicked successfully
+  ✓  3 [chromium] › tests_pw/login.self-healing.spec.ts:5:5 › Self-healing login button test (254ms)
+
+  3 passed (1.2s)

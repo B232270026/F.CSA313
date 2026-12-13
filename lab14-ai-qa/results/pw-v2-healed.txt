@@ -1,0 +1,11 @@
+
+Running 1 test using 1 worker
+
+Original locator failed: #loginBtn
+Self-healing locator applied
+New locator: getByRole(button, Нэвтрэх)
+Confidence: 99% (estimated)
+Login button clicked successfully
+  ✓  1 [chromium] › tests_pw/login.self-healing.spec.ts:5:5 › Self-healing login button test (233ms)
+
+  1 passed (834ms)

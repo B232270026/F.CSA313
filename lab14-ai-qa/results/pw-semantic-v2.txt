@@ -1,0 +1,9 @@
+
+Running 1 test using 1 worker
+
+Demo: demo-v2.html
+Semantic locator: getByRole(button, Нэвтрэх)
+Login button clicked successfully
+  ✓  1 [chromium] › tests_pw/login.semantic.spec.ts:5:5 › семантик локатороор нэвтрэх товч дарах (265ms)
+
+  1 passed (811ms)
