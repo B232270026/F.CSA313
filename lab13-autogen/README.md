@@ -1,13 +1,13 @@
 # Лаборатори №13: Автомат тест үүсгэлт — Pynguin, Hypothesis, LLM
 
-**Хичээл:** F.CSA313 — Программ хангамжийн чанарын баталгаа ба тест  
+**Хичээл:** F.CSA313 - Программ хангамжийн чанарын баталгаа ба туршилт  
 **Оюутны нэр:** Б. Энхжин  
 **Оюутны код:** B232270026  
 **Ажилласан орчин:** Ubuntu Linux, Python virtual environment
 
 ## 1. Лабораторийн зорилго
 
-Энэхүү лабораторийн ажлын зорилго нь нэг ижил `calc.py` модуль дээр автомат тест үүсгэх гурван өөр аргыг туршиж, үр дүнг харьцуулахад оршино. Үүнд хайлтад суурилсан Pynguin, шинж чанарт суурилсан Hypothesis, мөн LLM-д суурилсан ChatGPT болон Google Gemini гэсэн хоёр AI туслахыг ашиглав.
+Энэхүү лабораторийн ажлын зорилго нь нэг ижил `calc.py` модуль дээр автомат тест үүсгэх гурван өөр аргыг туршиж, үр дүнг харьцуулахад оршино. Үүнд хайлтад суурилсан Pynguin, шинж чанарт суурилсан Hypothesis, мөн LLM-д суурилсан ChatGPT болон Google Gemini гэсэн хоёр AI туслахыг ашигласан.
 
 Туршилтын явцад тестийн тоо, Line coverage, Branch coverage болон спецификацийн зөрчлийг илрүүлсэн эсэхийг харьцуулсан. Аргуудыг ижил эх код дээр туршихын тулд лабораторийн турш `calc.py` файлыг өөрчлөөгүй.
 
@@ -26,7 +26,7 @@
 | Pynguin | 0.48.0 |
 | mutmut | 3.10.0 |
 
-> Дээрх хувилбарууд нь лабораторийн ажлын явцад бүртгэгдсэн орчны мэдээлэл болно. Тайлангийн эцсийн хувилбарт `python3 --version` болон `pip freeze | grep -iE "pynguin|hypothesis|pytest|mutmut"` командын бодит гаралтыг `results/` дотор хадгалж, хүснэгттэй тулгана.
+> Дээрх хувилбарууд нь лабораторийн ажлын явцад бүртгэгдсэн орчны мэдээлэл болно. Тайлангийн эцсийн хувилбарт `python3 --version` болон `pip freeze | grep -iE "pynguin|hypothesis|pytest|mutmut"` командын бодит гаралтыг `results/` дотор хадгалсан.
 
 ### 2.2 Ашигласан хэрэгслүүд
 
@@ -322,3 +322,80 @@ git diff Starter HEAD -- calc.py
 
 - Шинэ хавтсанд repository-г clone хийж, шаардлагатай сангуудыг суулгасны дараа бүх тестийг дахин ажиллуулна.
 - GitHub public repository-ийн root холбоосыг MS Teams Assignment-д оруулж, **Turn in** товчийг дарж илгээнэ.
+
+
+
+## Шилжилтийн хүснэгт
+
+FSM загварт тодорхойлсон 13 шилжилтийг тус бүрд нь нэг JUnit тестээр шалгасан. Тест бүр тухайн шилжилтийн эхлэл болон төгсгөлийн төлөв, event-ийн буцаах утга, бохины үлдэгдэл болон гаргасан бохины тоог баталгаажуулна.
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---|---|---|---|---|---|
+| T01 | IDLE | insertCoin | – | READY | `idleInsertCoinTransitionsToReady` |
+| T02 | IDLE | ejectCoin | – | IDLE | `idleEjectCoinStaysIdle` |
+| T03 | IDLE | turnCrank | – | IDLE | `idleTurnCrankStaysIdle` |
+| T04 | IDLE | refill(n) | n > 0 | IDLE | `idleRefillPositiveStaysIdle` |
+| T05 | READY | insertCoin | – | READY | `readyInsertCoinStaysReadyAndRejectsExtraCoin` |
+| T06 | READY | ejectCoin | – | IDLE | `readyEjectCoinTransitionsToIdle` |
+| T07 | READY | turnCrank | gumballs > 1 | IDLE | `readyTurnCrankWithMoreThanOneGumballTransitionsToIdle` |
+| T08 | READY | turnCrank | gumballs == 1 | SOLD_OUT | `readyTurnCrankWithLastGumballTransitionsToSoldOut` |
+| T09 | READY | refill(n) | n > 0 | READY | `readyRefillPositiveStaysReady` |
+| T10 | SOLD_OUT | insertCoin | – | SOLD_OUT | `soldOutInsertCoinStaysSoldOutAndRejectsCoin` |
+| T11 | SOLD_OUT | ejectCoin | – | SOLD_OUT | `soldOutEjectCoinStaysSoldOut` |
+| T12 | SOLD_OUT | turnCrank | – | SOLD_OUT | `soldOutTurnCrankStaysSoldOut` |
+| T13 | SOLD_OUT | refill(n) | n > 0 | IDLE | `soldOutRefillPositiveTransitionsToIdle` |
+
+### Эхлэлийн нөхцөл
+
+| № | Үүсгэгч | Нөхцөл | Эхний төлөв | Тестийн нэр |
+|---|---|---|---|---|
+| I-01 | `new GumballMachine(n)` | n > 0 | IDLE | `initialStateWithPositiveGumballsIsIdle` |
+| I-02 | `new GumballMachine(n)` | n == 0 | SOLD_OUT | `initialStateWithZeroGumballsIsSoldOut` |
+
+### Регресс тест
+
+Шилжилтийн тестүүдээс гадна өмнө илэрсэн алдааг дахин гаргахгүй байх зорилгоор нэг регресс тест нэмсэн.
+
+| № | Тестийн нэр | Шалгах нөхцөл |
+|---|---|---|
+| R01 | `regressionLastGumballDispenseClearsCoinFlag` | Сүүлийн бохь гарахад машин SOLD_OUT төлөвт шилжиж, `hasCoin == false` болох |
+
+### B.1. Шилжилтийн хамралт
+
+Шилжилт бүрд тусдаа JUnit тест бичиж, тухайн шилжилтийн эхлэл болон төгсгөлийн төлөв, буцаах утга, бохины үлдэгдэл болон гаргасан бохины тоог шалгасан.
+
+**Хамралтын зорилт:** Transition Coverage = 100%.
+
+### B.2. Тестийн ажиллуулалт
+
+Тестүүдийг дараах командаар ажиллуулж, бүтэн гаралтыг `results/mvn-test-B.txt` файлд хадгалсан.
+
+**Ажиллуулалтын үр дүн:**
+
+| Үзүүлэлт | Үр дүн |
+|---|---:|
+| Нийт тест | 15 |
+| Амжилттай | 14 |
+| Алдаатай | 1 |
+| Errors | 0 |
+| Skipped | 0 |
+| Build | FAILURE |
+
+Алдаатай тест:
+
+`readyTurnCrankWithLastGumballTransitionsToSoldOut`
+
+Тестийн гаралтаас:
+
+```text
+Tests run: 15, Failures: 1, Errors: 0, Skipped: 0
+
+GumballMachineTest.readyTurnCrankWithLastGumballTransitionsToSoldOut:
+expected: <false> but was: <true>
+```
+
+### B.3. Илэрсэн алдааны тайлбар
+
+`readyTurnCrankWithLastGumballTransitionsToSoldOut` тестэд машиныг нэг ширхэг бохьтойгоор үүсгэж, `insertCoin()` үйлдлээр READY төлөвт шилжүүлсний дараа `turnCrank()` үйлдлийг гүйцэтгэсэн. Үүний дараа машин SOLD_OUT төлөвт шилжиж, бохины үлдэгдэл 0, гаргасан бохины тоо 1 болсон эсэхийг шалгасан.
+
+Гэвч `assertFalse(machine.hasCoin())` шалгалт амжилтгүй болсон. Бодит утга `true` хэвээр байсан нь SOLD_OUT төлөвт `hasCoin == false` байх ёстой гэсэн I3 инвариант зөрчигдсөнийг харуулсан.
