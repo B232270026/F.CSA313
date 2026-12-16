@@ -1,0 +1,87 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0 -- /home/benhjin/Documents/F.CSA313/F.CSA313/lab13-autogen/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/benhjin/Documents/F.CSA313/F.CSA313/lab13-autogen
+configfile: pyproject.toml
+plugins: cov-7.1.0, hypothesis-6.170.36, platformdirs-4.14.10
+collecting ... collected 46 items
+
+tests_ai1/test_calc.py::test_letter_grade_boundaries[0-F] PASSED         [  2%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[59.99-F] PASSED     [  4%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[60-D] PASSED        [  6%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[69.99-D] PASSED     [  8%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[70-C] PASSED        [ 10%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[79.99-C] PASSED     [ 13%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[80-B] PASSED        [ 15%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[89.99-B] PASSED     [ 17%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[90-A] PASSED        [ 19%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[100-A] PASSED       [ 21%]
+tests_ai1/test_calc.py::test_letter_grade_rejects_out_of_range_scores[-1] PASSED [ 23%]
+tests_ai1/test_calc.py::test_letter_grade_rejects_out_of_range_scores[101] PASSED [ 26%]
+tests_ai1/test_calc.py::test_letter_grade_rejects_out_of_range_scores[-0.01] PASSED [ 28%]
+tests_ai1/test_calc.py::test_letter_grade_rejects_out_of_range_scores[100.01] PASSED [ 30%]
+tests_ai1/test_calc.py::test_gpa_calculates_average_correctly PASSED     [ 32%]
+tests_ai1/test_calc.py::test_gpa_with_all_same_grades PASSED             [ 34%]
+tests_ai1/test_calc.py::test_gpa_with_single_score PASSED                [ 36%]
+tests_ai1/test_calc.py::test_gpa_rejects_empty_scores[scores0] PASSED    [ 39%]
+tests_ai1/test_calc.py::test_gpa_rejects_empty_scores[scores1] PASSED    [ 41%]
+tests_ai1/test_calc.py::test_gpa_rejects_invalid_score PASSED            [ 43%]
+tests_ai1/test_calc.py::test_scholarship_amounts[3.8-15-100] PASSED      [ 45%]
+tests_ai1/test_calc.py::test_scholarship_amounts[4.0-20-100] PASSED      [ 47%]
+tests_ai1/test_calc.py::test_scholarship_amounts[3.79-15-70] PASSED      [ 50%]
+tests_ai1/test_calc.py::test_scholarship_amounts[3.4-12-70] PASSED       [ 52%]
+tests_ai1/test_calc.py::test_scholarship_amounts[3.79-11-50] PASSED      [ 54%]
+tests_ai1/test_calc.py::test_scholarship_amounts[3.0-0-50] PASSED        [ 56%]
+tests_ai1/test_calc.py::test_scholarship_amounts[2.99-20-0] PASSED       [ 58%]
+tests_ai1/test_calc.py::test_scholarship_amounts[0-0-0] PASSED           [ 60%]
+tests_ai1/test_calc.py::test_scholarship_violation_overrides_eligibility PASSED [ 63%]
+tests_ai1/test_calc.py::test_scholarship_rejects_invalid_inputs[-0.01-15] PASSED [ 65%]
+tests_ai1/test_calc.py::test_scholarship_rejects_invalid_inputs[4.01-15] PASSED [ 67%]
+tests_ai1/test_calc.py::test_scholarship_rejects_invalid_inputs[3.5--1] PASSED [ 69%]
+tests_ai1/test_calc.py::test_total_score_with_minimum_values PASSED      [ 71%]
+tests_ai1/test_calc.py::test_total_score_with_maximum_values PASSED      [ 73%]
+tests_ai1/test_calc.py::test_total_score_with_normal_values PASSED       [ 76%]
+tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[-1-20-5-5-20] PASSED [ 78%]
+tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[11-20-5-5-20] PASSED [ 80%]
+tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[5--1-5-5-20] PASSED [ 82%]
+tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[5-41-5-5-20] FAILED [ 84%]
+tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[5-20--1-5-20] PASSED [ 86%]
+tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[5-20-11-5-20] PASSED [ 89%]
+tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[5-20-5--1-20] PASSED [ 91%]
+tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[5-20-5-11-20] PASSED [ 93%]
+tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[5-20-5-5--1] PASSED [ 95%]
+tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[5-20-5-5-31] PASSED [ 97%]
+tests_ai1/test_calc.py::test_total_score_never_exceeds_100 PASSED        [100%]
+
+=================================== FAILURES ===================================
+__________ test_total_score_rejects_out_of_range_inputs[5-41-5-5-20] ___________
+
+att = 5, lab = 41, quiz1 = 5, quiz2 = 5, exam = 20
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            (-1, 20, 5, 5, 20),
+            (11, 20, 5, 5, 20),
+            (5, -1, 5, 5, 20),
+            (5, 41, 5, 5, 20),
+            (5, 20, -1, 5, 20),
+            (5, 20, 11, 5, 20),
+            (5, 20, 5, -1, 20),
+            (5, 20, 5, 11, 20),
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_rejects_out_of_range_inputs(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:136: Failed
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[5-41-5-5-20]
+========================= 1 failed, 45 passed in 0.09s =========================

@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/benhjin/Documents/F.CSA313/F.CSA313/lab13-autogen
+configfile: pyproject.toml
+plugins: cov-7.1.0, hypothesis-6.170.36, platformdirs-4.14.10
+collected 46 items
+
+tests_ai1/test_calc.py ......................................F.......    [100%]
+
+=================================== FAILURES ===================================
+__________ test_total_score_rejects_out_of_range_inputs[5-41-5-5-20] ___________
+
+att = 5, lab = 41, quiz1 = 5, quiz2 = 5, exam = 20
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            (-1, 20, 5, 5, 20),
+            (11, 20, 5, 5, 20),
+            (5, -1, 5, 5, 20),
+            (5, 41, 5, 5, 20),
+            (5, 20, -1, 5, 20),
+            (5, 20, 11, 5, 20),
+            (5, 20, 5, -1, 20),
+            (5, 20, 5, 11, 20),
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_rejects_out_of_range_inputs(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:136: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai1-before.json
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_rejects_out_of_range_inputs[5-41-5-5-20]
+========================= 1 failed, 45 passed in 0.23s =========================
