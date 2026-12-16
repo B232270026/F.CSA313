@@ -163,7 +163,13 @@ def test_optional_fields_can_be_empty():
         rows_of(row(ext_phone="", room=""))
     ) == []
 
+@pytest.mark.parametrize("field", ["room", "ext_phone"])
+def test_optional_whitespace_is_placeholder(field):
+    result = check_completeness(
+        rows_of(row(**{field: "   "}))
+    )
 
+    assert codes(result) == {(2, "C2")}
 # ==================================================
 # VALIDITY
 # ==================================================

@@ -191,7 +191,9 @@ def check_completeness(rows):
         for field in OPTIONAL_FIELDS:
             text = value(r, field)
 
-            if is_placeholder(text):
+            if is_placeholder(text) or (
+                text != "" and not text.strip()
+            ):
                 found.append(
                     (n, f"C2 {field} орлуулагч утга")
                 )

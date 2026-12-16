@@ -3,7 +3,9 @@
 ## Туршилт 1 — Specification-based testing
 
 ### AI хэрэгсэл
-ChatGPT
+- AI tool: ChatGPT
+- Model: GPT-6.2
+- Date: 2026-12-14
 
 ### Загвар
 Өмнөх чатад ашигласан загвар баталгаажаагүй.
