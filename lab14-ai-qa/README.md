@@ -29,50 +29,7 @@ npx playwright --version
 Энэхүү лабораторийн ажлын зорилго нь программ хангамжийн чанарын баталгаажуулалтын үйл ажиллагаанд AI туслахыг ашиглан тест боловсруулах, кодын алдааг илрүүлэх, UI тестийн локаторын тогтвортой байдлыг судлах, зохиомол өгөгдлийн чанарыг шалгах болон өгөгдлийн чанарын хэмжүүрүүдийг хэрэгжүүлэхэд оршино.
 
 Лабораторийн таван ажлын хүрээнд AI-аар үүсгэсэн үр дүнг шууд ашиглахгүйгээр шаардлага, код болон бодит тестийн үр дүнтэй тулган шалгаж, шаардлагатай өөрчлөлтүүдийг баримтжуулсан.
-
-## 3. Төслийн бүтэц
-
-```text
-lab14-ai-qa/
-├── prompts/
-│   ├── ajil1.md
-│   ├── ajil2.md
-│   ├── ajil3.md
-│   ├── ajil4.md
-│   └── ajil5.md
-├── results/
-│   ├── pytest-ai-before.txt
-│   ├── pytest-ai-after.txt
-│   ├── pytest-ai-code-only.txt
-│   ├── pw-v1.txt
-│   ├── pw-v2-broken.txt
-│   ├── pw-v2-healed.txt
-│   ├── pw-semantic-v1.txt
-│   ├── pw-semantic-v2.txt
-│   ├── check-bad.txt
-│   ├── check_staff.txt
-│   └── pytest-final.txt
-├── tests_ai/
-├── tests_ai_code_only/
-├── tests_pw/
-├── test-cases.md
-├── test-types.md
-├── validators.py
-├── check_data.py
-├── check_staff.py
-├── test_check_staff.py
-├── users.csv
-├── users-bad.csv
-├── staff.csv
-├── units.csv
-├── DATA_DICTIONARY.md
-├── DQ_REPORT.md
-├── package.json
-├── package-lock.json
-├── pyproject.toml
-├── playwright.config.ts
-└── README.md
-```
+Лабораторийн таван ажлын хүрээнд AI-аар үүсгэсэн үр дүнг шууд ашиглахгүйгээр шаардлага, код болон бодит тестийн үр дүнтэй тулган шалгаж, шаардлагатай өөрчлөлтүүдийг баримтжуулсан.
 
 ## 4. Ажил 1 — AI Test Case Generation
 
